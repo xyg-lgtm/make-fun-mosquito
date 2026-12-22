@@ -1,12 +1,14 @@
-"""Entry for make.fun contest: The Mosquito That Found You at 3 A.M.: One Line."""
+"""Display the contest title and the original entry from entry.txt."""
 
-ENTRY = "At 3 a.m. it didn't bite me; it just hovered by my ear and read my search history out loud."
+from pathlib import Path
+
+TITLE = "The Mosquito That Found You at 3 A.M."
 
 
 def main() -> None:
-    print("The Mosquito That Found You at 3 A.M.")
-    print()
-    print(ENTRY)
+    entry = Path(__file__).with_name("entry.txt").read_text(encoding="utf-8")
+    print(TITLE, end="\n\n")
+    print(entry, end="")
 
 
 if __name__ == "__main__":
